@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calisthenics Routine — Jacob</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0f0;
+    --muted: #666;
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --accent3: #47c8ff;
+    --push: #e8ff47;
+    --pull: #47c8ff;
+    --legs: #ff6b35;
+    --core: #b47fff;
+    --rest: #3a3a3a;
+  }
+
+  html { background: var(--bg); }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .header h1 span {
+    color: var(--accent);
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .stat-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    flex: 1;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .stat-chip:nth-child(1) { animation-delay: 0.1s; }
+  .stat-chip:nth-child(2) { animation-delay: 0.15s; }
+  .stat-chip:nth-child(3) { animation-delay: 0.2s; }
+
+  .stat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.25s ease both;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+  }
+
+  /* WEEK GRID */
+  .week-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    transition: border-color 0.2s;
+  }
+
+  .day-card:hover { border-color: rgba(255,255,255,0.15); }
+
+  .day-card:nth-child(1) { animation-delay: 0.1s; }
+  .day-card:nth-child(2) { animation-delay: 0.15s; }
+  .day-card:nth-child(3) { animation-delay: 0.2s; }
+  .day-card:nth-child(4) { animation-delay: 0.25s; }
+  .day-card:nth-child(5) { animation-delay: 0.3s; }
+  .day-card:nth-child(6) { animation-delay: 0.35s; }
+  .day-card:nth-child(7) { animation-delay: 0.4s; }
+
+  .day-card.rest-day {
+    background: transparent;
+    border-color: var(--border);
+    opacity: 0.5;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .day-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .day-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    min-width: 28px;
+  }
+
+  .day-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .day-type-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .badge-push  { background: rgba(232,255,71,0.12); color: var(--push); }
+  .badge-pull  { background: rgba(71,200,255,0.12); color: var(--pull); }
+  .badge-legs  { background: rgba(255,107,53,0.12); color: var(--legs); }
+  .badge-core  { background: rgba(180,127,255,0.12); color: var(--core); }
+  .badge-rest  { background: rgba(100,100,100,0.1); color: var(--muted); }
+  .badge-active { background: rgba(232,255,71,0.08); color: rgba(232,255,71,0.6); }
+
+  .day-duration {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chevron {
+    width: 16px; height: 16px;
+    transition: transform 0.25s ease;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .day-card.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* EXERCISES */
+  .exercises {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .day-card.open .exercises {
+    max-height: 800px;
+  }
+
+  .exercise-list {
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 0;
+  }
+
+  .exercise-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .exercise-name {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .exercise-scheme {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .exercise-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    margin-top: 1px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 0;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+  }
+
+  /* DATA CALLOUT */
+  .data-note {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.05s ease both;
+  }
+
+  .data-note-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .data-note p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .data-note p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* RULES */
+  .rules {
+    margin-top: 28px;
+    animation: fadeUp 0.6s 0.45s ease both;
+  }
+
+  .rules-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .rule-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .rule-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .rule-text {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.5;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Progress bar accent */
+  .accentbar {
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 1px;
+    margin-bottom: 32px;
+    animation: growBar 0.8s ease both;
+  }
+  @keyframes growBar {
+    from { width: 0; opacity: 0; }
+    to { width: 100%; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Weekly Program · Jacob Z.</div>
+  <h1>Calisthenics<br><span>Routine</span></h1>
+</div>
+
+<div class="accentbar"></div>
+
+<div class="data-note">
+  <div class="data-note-label">⚡ Based on your Health data</div>
+  <p>RHR <strong>58 bpm</strong> · Avg exercise <strong>46 min/day</strong> · Weight <strong>140 lb</strong><br>
+  Pattern: inconsistent volume. Fix this first. Sessions capped at <strong>40 min</strong> — no excuse to skip.</p>
+</div>
+
+<div class="stats-row">
+  <div class="stat-chip">
+    <div class="stat-val">4</div>
+    <div class="stat-label">Train days</div>
+  </div>
+  <div class="stat-chip">
+    <div class="stat-val">3</div>
+    <div class="stat-label">Rest/active</div>
+  </div>
+  <div class="stat-chip">
+    <div class="stat-val">40m</div>
+    <div class="stat-label">Max session</div>
+  </div>
+</div>
+
+<div class="legend" style="margin-top:20px;">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--push)"></div> Push</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--pull)"></div> Pull</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--legs)"></div> Legs/Hinge</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--core)"></div> Core</div>
+</div>
+
+<div class="week-grid">
+
+  <!-- MONDAY: Push -->
+  <div class="day-card" onclick="toggle(this)">
+    <div class="day-header">
+      <div class="day-header-left">
+        <span class="day-tag">Mon</span>
+        <span class="day-name">Push</span>
+        <span class="day-type-badge badge-push">Push</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="day-duration">35–40 min</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="exercise-list">
+        <div class="section-label">Warm-up · 5 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Arm circles + shoulder rolls</div></div>
+          <div class="exercise-scheme">2 × 10 each</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Scapular push-ups</div></div>
+          <div class="exercise-scheme">2 × 10</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Main work · 25 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Push-ups</div><div class="exercise-note">Tuck chin, full lockout</div></div>
+          <div class="exercise-scheme">4 × 12–20</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Pike push-ups</div><div class="exercise-note">Shoulder focus, hips high</div></div>
+          <div class="exercise-scheme">3 × 8–12</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Tricep dips (chair/bars)</div></div>
+          <div class="exercise-scheme">3 × 10–15</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Diamond push-ups</div></div>
+          <div class="exercise-scheme">2 × 8–10</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Finisher · 5 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Push-up hold at bottom</div><div class="exercise-note">Isometric tension, joint health</div></div>
+          <div class="exercise-scheme">3 × 20 sec</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUESDAY: Pull -->
+  <div class="day-card" onclick="toggle(this)">
+    <div class="day-header">
+      <div class="day-header-left">
+        <span class="day-tag">Tue</span>
+        <span class="day-name">Pull</span>
+        <span class="day-type-badge badge-pull">Pull</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="day-duration">35–40 min</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="exercise-list">
+        <div class="section-label">Warm-up · 5 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Dead hangs</div></div>
+          <div class="exercise-scheme">3 × 20–30 sec</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Band pull-aparts (or towel)</div></div>
+          <div class="exercise-scheme">2 × 15</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Main work · 25 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Pull-ups / Negatives</div><div class="exercise-note">If no bar: use table rows or rings</div></div>
+          <div class="exercise-scheme">4 × max / 5</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Australian rows (low bar / table)</div></div>
+          <div class="exercise-scheme">3 × 12–15</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Chin-ups (supinated)</div><div class="exercise-note">Bicep + lat emphasis</div></div>
+          <div class="exercise-scheme">3 × 6–10</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Scapular retractions</div><div class="exercise-note">From dead hang, no arm bend</div></div>
+          <div class="exercise-scheme">2 × 10</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Joint health · 5 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Wrist circles + finger extensions</div><div class="exercise-note">Climbing/grip prehab</div></div>
+          <div class="exercise-scheme">2 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEDNESDAY: Active Rest -->
+  <div class="day-card rest-day" onclick="toggle(this)">
+    <div class="day-header">
+      <div class="day-header-left">
+        <span class="day-tag">Wed</span>
+        <span class="day-name">Active Rest</span>
+        <span class="day-type-badge badge-active">Walk/Bike</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="day-duration">20–45 min</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="exercise-list">
+        <div class="exercise-row">
+          <div><div class="exercise-name">Walk, bike ride, or climbing</div><div class="exercise-note">Your data shows you already average ~10.5K steps/day. Keep this up.</div></div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Hip flexor + thoracic mobility</div><div class="exercise-note">5–10 min. Future-proof your joints.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THURSDAY: Legs + Hinge -->
+  <div class="day-card" onclick="toggle(this)">
+    <div class="day-header">
+      <div class="day-header-left">
+        <span class="day-tag">Thu</span>
+        <span class="day-name">Legs / Hinge</span>
+        <span class="day-type-badge badge-legs">Legs</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="day-duration">35–40 min</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="exercise-list">
+        <div class="section-label">Warm-up · 5 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Glute bridges</div></div>
+          <div class="exercise-scheme">2 × 15</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Leg swings (front/back, lateral)</div></div>
+          <div class="exercise-scheme">10 each</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Main work · 25 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Bulgarian split squats</div><div class="exercise-note">Rear foot elevated. Knee health priority.</div></div>
+          <div class="exercise-scheme">4 × 8–10 each</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Single-leg glute bridge</div></div>
+          <div class="exercise-scheme">3 × 12 each</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Nordic hamstring curls</div><div class="exercise-note">Use couch/anchor. Slow eccentrics.</div></div>
+          <div class="exercise-scheme">3 × 5–8</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Jump squats</div><div class="exercise-note">Power + calorie burn</div></div>
+          <div class="exercise-scheme">3 × 10</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Finisher · 5 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Calf raises (single leg)</div></div>
+          <div class="exercise-scheme">3 × 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIDAY: Push + Core -->
+  <div class="day-card" onclick="toggle(this)">
+    <div class="day-header">
+      <div class="day-header-left">
+        <span class="day-tag">Fri</span>
+        <span class="day-name">Push + Core</span>
+        <span class="day-type-badge badge-core">Core</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="day-duration">35–40 min</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="exercise-list">
+        <div class="section-label">Push block · 20 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Wide push-ups</div></div>
+          <div class="exercise-scheme">4 × 15</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Decline push-ups</div><div class="exercise-note">Feet elevated, upper chest</div></div>
+          <div class="exercise-scheme">3 × 10</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Handstand hold (wall)</div><div class="exercise-note">Shoulder strength + skill</div></div>
+          <div class="exercise-scheme">3 × 20 sec</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Core block · 15 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Plank</div></div>
+          <div class="exercise-scheme">3 × 45–60 sec</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Hollow body hold</div><div class="exercise-note">Lower back flat, ribs down</div></div>
+          <div class="exercise-scheme">3 × 30 sec</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Hanging knee raises</div><div class="exercise-note">Or floor if no bar</div></div>
+          <div class="exercise-scheme">3 × 12–15</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">L-sit (parallettes/chairs)</div><div class="exercise-note">Tuck → full over time</div></div>
+          <div class="exercise-scheme">3 × 10–20 sec</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SATURDAY: Pull + Full Body -->
+  <div class="day-card" onclick="toggle(this)">
+    <div class="day-header">
+      <div class="day-header-left">
+        <span class="day-tag">Sat</span>
+        <span class="day-name">Pull + Full Body</span>
+        <span class="day-type-badge badge-pull">Pull</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="day-duration">35–40 min</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="exercises">
+      <div class="exercise-list">
+        <div class="section-label">Pull block · 20 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Pull-ups</div></div>
+          <div class="exercise-scheme">5 × max</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Typewriter rows</div><div class="exercise-note">Side-to-side at top of row</div></div>
+          <div class="exercise-scheme">3 × 6 each</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Face pulls (band / towel)</div></div>
+          <div class="exercise-scheme">3 × 15</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Full body circuit · 15 min</div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Burpees</div></div>
+          <div class="exercise-scheme">3 × 10</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Mountain climbers</div></div>
+          <div class="exercise-scheme">3 × 30 sec</div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="exercise-name">Bear crawl</div><div class="exercise-note">10m forward + back</div></div>
+          <div class="exercise-scheme">3 × sets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUNDAY: Full Rest -->
+  <div class="day-card rest-day">
+    <div class="day-header" style="cursor:default;">
+      <div class="day-header-left">
+        <span class="day-tag">Sun</span>
+        <span class="day-name">Full Rest</span>
+        <span class="day-type-badge badge-rest">Rest</span>
+      </div>
+      <span class="day-duration">Stretch only</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- RULES -->
+<div class="rules">
+  <div class="rules-title">// Non-negotiables</div>
+  <div class="rule-row">
+    <span class="rule-num">01</span>
+    <span class="rule-text">If you miss a session, do the next one. Never double up to compensate — that's how you burn out and quit.</span>
+  </div>
+  <div class="rule-row">
+    <span class="rule-num">02</span>
+    <span class="rule-text">Water before every session. Your intake is too low — dehydration tanks performance and joint health.</span>
+  </div>
+  <div class="rule-row">
+    <span class="rule-num">03</span>
+    <span class="rule-text">Progress metric: +1 rep per week minimum. Track in Notes or Health app.</span>
+  </div>
+  <div class="rule-row">
+    <span class="rule-num">04</span>
+    <span class="rule-text">At 140 lb you need protein — 130–140g/day minimum. Chicken breast is fine. Add eggs.</span>
+  </div>
+  <div class="rule-row">
+    <span class="rule-num">05</span>
+    <span class="rule-text">Your RHR is good (58 bpm). That's fitness. Don't let nicotine or alcohol erode it.</span>
+  </div>
+</div>
+
+<script>
+function toggle(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
