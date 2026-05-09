@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stretches & Resources · Calisthenics Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #181818;
+      --border: rgba(255,255,255,0.07);
+      --text: #f0f0f0;
+      --muted: #666;
+      --accent: #e8ff47;
+      --accent2: #ff6b35;
+      --accent3: #47c8ff;
+      --stretch: #b47fff;
+      --mobility: #47c8ff;
+      --recovery: #ff6b35;
+    }
+    html { background: var(--bg); }
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* NAV TABS */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      animation: fadeUp 0.4s ease both;
+    }
+    .nav-tab {
+      flex: 1;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-tab.active {
+      background: var(--surface2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    /* HEADER */
+    .header { margin-bottom: 40px; animation: fadeUp 0.6s ease both; }
+    .header-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .header h1 span { color: var(--stretch); }
+
+    /* ACCENT BAR */
+    .accentbar {
+      height: 2px;
+      background: linear-gradient(90deg, var(--stretch), var(--accent3));
+      border-radius: 1px;
+      margin-bottom: 32px;
+      animation: growBar 0.8s ease both;
+    }
+    @keyframes growBar {
+      from { width: 0; opacity: 0; }
+      to   { width: 100%; opacity: 1; }
+    }
+
+    /* DATA NOTE */
+    .data-note {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s 0.05s ease both;
+    }
+    .data-note-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--stretch);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .data-note p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-family: 'DM Mono', monospace;
+    }
+    .data-note p strong { color: var(--text); font-weight: 500; }
+
+    /* STATS ROW */
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      flex: 1;
+      animation: fadeUp 0.6s ease both;
+    }
+    .stat-chip:nth-child(1) { animation-delay: 0.1s; }
+    .stat-chip:nth-child(2) { animation-delay: 0.15s; }
+    .stat-chip:nth-child(3) { animation-delay: 0.2s; }
+    .stat-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--stretch);
+    }
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .section-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      background: rgba(180,127,255,0.12);
+      color: var(--stretch);
+    }
+
+    /* ROUTINE CARD (collapsible container) */
+    .routine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s ease both;
+      transition: border-color 0.2s;
+    }
+    .routine-card:hover { border-color: rgba(255,255,255,0.13); }
+    .routine-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 16px 14px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .routine-header-left { display: flex; flex-direction: column; gap: 4px; }
+    .routine-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .routine-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .routine-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chevron {
+      width: 16px; height: 16px;
+      transition: transform 0.25s ease;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .routine-card.open .chevron { transform: rotate(180deg); }
+
+    /* STRETCH LIST */
+    .stretch-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .routine-card.open .stretch-body { max-height: 2000px; }
+
+    .stretch-list {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* GROUP LABEL */
+    .group-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 14px 0 8px;
+    }
+    .group-label:first-child { margin-top: 0; }
+
+    /* STRETCH ITEM */
+    .stretch-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stretch-item:last-child { border-bottom: none; }
+    .stretch-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--stretch);
+      min-width: 20px;
+      flex-shrink: 0;
+    }
+    .stretch-info { flex: 1; }
+    .stretch-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stretch-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stretch-duration {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* TIPS ROW */
+    .tips-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(180,127,255,0.06);
+      border: 1px solid rgba(180,127,255,0.15);
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    .tips-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--stretch);
+      flex-shrink: 0;
+    }
+    .tips-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tips-text strong { color: var(--text); font-weight: 500; }
+
+    /* EMPTY STATE (for future sections) */
+    .empty-card {
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 12px;
+      animation: fadeUp 0.5s 0.35s ease both;
+    }
+    .empty-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs">
+    <a href="index.html" class="nav-tab">Routine</a>
+    <a href="stretches.html" class="nav-tab active">Stretches</a>
+    <a href="#" class="nav-tab" style="opacity:0.35;pointer-events:none;">Progress</a>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-label">Reference Library· Calisthenics</div>
+    <h1>Stretches &amp;<br><span>Resources</span></h1>
+  </div>
+
+  <div class="accentbar"></div>
+
+  <div class="data-note">
+    <div class="data-note-label">📚 Library</div>
+    <p>Mobility routines, stretch guides, and recovery references.<br>
+    <strong>Breathe through every hold.</strong> Move slowly — no bouncing.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-chip">
+      <div class="stat-val">1</div>
+      <div class="stat-label">Routines</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-val">15</div>
+      <div class="stat-label">Stretches</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-val">15m</div>
+      <div class="stat-label">Total</div>
+    </div>
+  </div>
+
+  <!-- SECTION: STRETCH ROUTINES -->
+  <div class="section-header">
+    <span class="section-title">Stretch Routines</span>
+    <span class="section-badge">Mobility</span>
+  </div>
+
+  <!-- MORNING ROUTINE CARD -->
+  <div class="routine-card open" onclick="toggleRoutine(this)">
+    <div class="routine-header">
+      <div class="routine-header-left">
+        <span class="routine-name">Morning Stretching Routine</span>
+        <span class="routine-meta">15 stretches · 15 min · Daily</span>
+      </div>
+      <div class="routine-right">
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+    <div class="stretch-body">
+      <div class="stretch-list">
+
+        <!-- ALL FOURS / FLOOR -->
+        <div class="group-label">All-fours &amp; Floor</div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">01</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Child's Pose</div>
+            <div class="stretch-note">Hips back, arms extended, breathe into lower back</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">02</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Cat-Cow Stretch</div>
+            <div class="stretch-note">Slow, controlled. Arch and round with each breath</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">04</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Downward Dog</div>
+            <div class="stretch-note">Press heels toward floor, pedal feet to warm up</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">13</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Bird Dog Stretch</div>
+            <div class="stretch-note">Opposite arm + leg, hold 2 sec. Core tight</div>
+          </div>
+          <span class="stretch-duration">60 sec / side</span>
+        </div>
+
+        <!-- STANDING -->
+        <div class="group-label">Standing</div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">03</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Low Lunge Stretch</div>
+            <div class="stretch-note">Back knee down, drive hip forward. Hip flexor Release</div>
+          </div>
+          <span class="stretch-duration">60 sec / side</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">05</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Standing Forward Fold</div>
+            <div class="stretch-note">Soft knees. Let gravity do the work - don't force it</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">06</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Side Lunge Stretch</div>
+            <div class="stretch-note">Inner thigh + groin. Keep both feet flat</div>
+          </div>
+          <span class="stretch-duration">60 sec / side</span>
+        </div>
+
+        <!-- SEATED / LYING -->
+        <div class="group-label">Seated &amp; Lying</div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">07</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Seated Spinal Twist</div>
+            <div class="stretch-note">Sit tall, rotate from thoracic spine not just shoulders</div>
+          </div>
+          <span class="stretch-duration">60 sec / side</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">08</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Knee to Chest Stretch</div>
+            <div class="stretch-note">Lying flat. Lower back decompression</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">09</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Hamstring Stretch</div>
+            <div class="stretch-note">Seated or lying. Flex foot, pull leg toward chest</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">10</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Butterfly Stretch</div>
+            <div class="stretch-note">Soles together, gentle pressure on inner thighs. Don't force knees down</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">11</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Supine Twist</div>
+            <div class="stretch-note">Lying flat. Knee across body, shoulders stay grounded</div>
+          </div>
+          <span class="stretch-duration">60 sec / side</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">12</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Cobra Stretch</div>
+            <div class="stretch-note">Hips on floor. Press up through palms, open chest</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">14</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Chest Opener</div>
+            <div class="stretch-note">Hands laced behind back, squeeze shoulder blades</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <div class="stretch-item">
+          <span class="stretch-num">15</span>
+          <div class="stretch-info">
+            <div class="stretch-name">Full Body Stretch</div>
+            <div class="stretch-note">Arms overhead, lengthen everything. Breathe out all tension</div>
+          </div>
+          <span class="stretch-duration">60 sec</span>
+        </div>
+
+        <!-- TIPS -->
+        <div class="tips-row">
+          <div class="tips-dot"></div>
+          <div class="tips-text"><strong>Focus on your breath.</strong> Move slowly and listen to your body.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PLACEHOLDER CARDS for future routines -->
+  <div class="section-header" style="margin-top:28px; animation: fadeUp 0.5s 0.3s ease both;">
+    <span class="section-title">More References</span>
+    <span class="section-badge" style="background:rgba(71,200,255,0.1);color:var(--accent3);">Coming</span>
+  </div>
+
+  <div class="empty-card">
+    <div class="empty-label">+ Add mobility routine</div>
+  </div>
+
+  <div class="empty-card">
+    <div class="empty-label">+ Add recovery protocol</div>
+  </div>
+
+<script>
+  function toggleRoutine(card) {
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
