@@ -321,6 +321,95 @@
       text-transform: uppercase;
     }
 
+    /* RESOURCE CARD */
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s 0.35s ease both;
+      transition: border-color 0.2s;
+    }
+    .resource-card:hover { border-color: rgba(255,255,255,0.13); }
+    .resource-header {
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .resource-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .resource-badge-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      background: rgba(71,200,255,0.1);
+      color: var(--accent3);
+    }
+    .resource-journal {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .resource-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .resource-authors {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .resource-finding {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .resource-finding-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--accent3);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .resource-finding p {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .resource-note-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(180,127,255,0.04);
+      border-bottom: 1px solid var(--border);
+    }
+    .resource-note-row .tips-dot { margin-top: 4px; }
+    .resource-link {
+      display: block;
+      padding: 10px 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent3);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .resource-link:hover { color: var(--text); }
+
     /* ANIMATIONS */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(12px); }
@@ -541,18 +630,34 @@
     </div>
   </div>
 
-  <!-- PLACEHOLDER CARDS for future routines -->
+  <!-- RESEARCH REFERENCES -->
   <div class="section-header" style="margin-top:28px; animation: fadeUp 0.5s 0.3s ease both;">
-    <span class="section-title">More References</span>
-    <span class="section-badge" style="background:rgba(71,200,255,0.1);color:var(--accent3);">Coming</span>
+    <span class="section-title">Research</span>
+    <span class="section-badge" style="background:rgba(71,200,255,0.1);color:var(--accent3);">1 study</span>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-header">
+      <div class="resource-meta-row">
+        <span class="resource-badge-tag">Meta-analysis</span>
+        <span class="resource-journal">Sports Med · 2025;55(3):597–617</span>
+      </div>
+      <div class="resource-title">Optimising the Dose of Static Stretching to Improve Flexibility</div>
+      <div class="resource-authors">Ingram et al. · 189 studies · 6,654 adults</div>
+    </div>
+    <div class="resource-finding">
+      <div class="resource-finding-label">Key finding</div>
+      <p>Flexibility gains max out at ~4 min per session and ~10 min per week — no added benefit beyond that. People with poor baseline flexibility gain the most.</p>
+    </div>
+    <div class="resource-note-row">
+      <div class="tips-dot"></div>
+      <div class="tips-text">Meta-analysis behind the stretch block design — ~4 min covers the flexibility gains; the rest is warm-up, wind-down, and a habit anchor.</div>
+    </div>
+    <a class="resource-link" href="https://pubmed.ncbi.nlm.nih.gov/39614059/" target="_blank" rel="noopener">PMID 39614059 ↗</a>
   </div>
 
   <div class="empty-card">
-    <div class="empty-label">+ Add mobility routine</div>
-  </div>
-
-  <div class="empty-card">
-    <div class="empty-label">+ Add recovery protocol</div>
+    <div class="empty-label">+ Add reference</div>
   </div>
 
 <script>
